@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://*.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Ferramenta gratuita para elaborar um plano de negócios passo a passo, com cálculos financeiros automáticos e relatório final. Seus dados ficam só no seu navegador.">
+<title>Plano de Negócio — passo a passo</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f6b5c'/%3E%3Cpath d='M7 22l6-7 4 4 8-10' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<meta name="color-scheme" content="light dark">
+<script src="js/tema.js"></script>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="pular no-print" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="topo no-print">
+  <button type="button" id="bt-menu" class="ic-menu" aria-label="Abrir menu de seções">☰</button>
+  <div class="marca"><span class="logo" aria-hidden="true">📈</span><strong>Plano de Negócio</strong></div>
+  <div class="planos">
+    <label class="sr" for="sel-plano">Plano atual</label>
+    <select id="sel-plano" aria-label="Plano atual"></select>
+    <details id="acoes" class="drop">
+      <summary>Planos ▾</summary>
+      <div class="drop-menu">
+        <button type="button" id="bt-novo">➕ Novo plano</button>
+        <button type="button" id="bt-renomear">✏️ Renomear</button>
+        <button type="button" id="bt-duplicar">📄 Duplicar</button>
+        <button type="button" id="bt-exportar">💾 Exportar arquivo (backup)</button>
+        <button type="button" id="bt-importar">📂 Importar arquivo</button>
+        <button type="button" id="bt-exemplo">🧪 Abrir plano de exemplo</button>
+        <button type="button" id="bt-excluir" class="perigo-txt">🗑 Excluir este plano</button>
+      </div>
+    </details>
+    <input type="file" id="arq-importar" accept=".json,application/json" hidden>
+  </div>
+  <span id="estado-salvo" class="estado" role="status"></span>
+  <button type="button" id="bt-tema" class="bt-tema" aria-pressed="false" aria-label="Alternar modo escuro" title="Alternar modo claro/escuro">🌙</button>
+</header>
+
+<div class="layout">
+  <aside id="menu" class="menu no-print" aria-label="Seções do plano">
+    <nav id="nav"></nav>
+    <p class="privacidade">🔒 Seus dados ficam <strong>somente neste navegador</strong>. Nada é enviado a servidores, a não ser que você peça o envio do plano por e-mail (<a href="privacidade.html" target="_blank" rel="noopener">privacidade</a>). Use <em>Planos ▾ → Exportar</em> para guardar um backup.</p>
+    <p class="privacidade legal-menu">Ferramenta educativa: os resultados dependem das estimativas informadas e não substituem a orientação de um contador ou consultor.</p>
+  </aside>
+
+  <main>
+    <div id="faixa-info" class="faixa info no-print" role="status" hidden></div>
+    <div id="faixa-backup" class="faixa aviso no-print" hidden><span class="fx">💾 Você já avançou bastante no plano. Baixe um arquivo de backup: se o navegador limpar os dados ou o computador falhar, você poderá continuar de onde parou.</span><button type="button" class="prim" id="fx-baixar">Baixar backup agora</button><button type="button" class="sec" id="fx-depois">Lembrar depois</button></div>
+    <div id="aviso-storage" class="faixa ruim no-print" hidden>O navegador bloqueou o armazenamento local (modo privativo?). Seu trabalho só existirá enquanto esta aba estiver aberta: exporte um arquivo para não perdê-lo.</div>
+    <div id="boasvindas" class="boasvindas no-print" hidden>
+      <h2>Bem-vindo(a)!</h2>
+      <p>Esta ferramenta guia você, passo a passo, na criação de um plano de negócios: preencha as seções na ordem, e os cálculos financeiros (investimento, capital de giro, ponto de equilíbrio, retorno…) são feitos sozinhos. No fim, gere o relatório e salve em PDF.</p>
+      <p>Ela segue a estrutura clássica de um plano de negócios ensinada em cursos de Administração. Tudo o que você digita fica salvo no seu navegador.</p>
+      <p><button type="button" class="prim" id="bv-fechar">Começar meu plano</button> <button type="button" class="sec" id="bv-exemplo">Ver um plano de exemplo</button></p>
+    </div>
+    <div id="conteudo" tabindex="-1"></div>
+  </main>
+</div>
+
+<footer class="rodape no-print">
+  <p class="legal">Ferramenta educativa. Os resultados dependem das estimativas informadas e não substituem a orientação de um contador ou consultor.</p>
+  <p class="autor">© 2026 Fernando Cruz<span class="dir"> · Todos os direitos reservados</span></p>
+  <p class="contatos-linha" aria-label="Contato do desenvolvedor">
+    <a href="https://wa.me/5531999791000" target="_blank" rel="noopener noreferrer"><span>WhatsApp</span>(31) 9 9979-1000</a>
+    <a href="mailto:fernandocruzreis@gmail.com"><span>E-mail</span>fernandocruzreis@gmail.com</a>
+    <a href="https://github.com/Dimueno" target="_blank" rel="noopener noreferrer"><span>GitHub</span>github.com/Dimueno</a>
+    <a href="https://www.instagram.com/nanndocruz" target="_blank" rel="noopener noreferrer"><span>Instagram</span>@nanndocruz</a>
+  </p>
+</footer>
+<button type="button" id="bt-topo" class="bt-topo no-print" hidden aria-label="Voltar ao início da página" title="Voltar ao início">↑</button>
+
+<script src="js/config.js"></script>
+<script src="js/util.js"></script>
+<script src="js/modelo.js"></script>
+<script src="js/calc.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/relatorio.js"></script>
+<script src="js/exemplo.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
