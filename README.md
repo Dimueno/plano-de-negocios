@@ -32,6 +32,30 @@ Marketing, Operacional, Financeiro (5.1 a 5.13), Cenários, F.O.F.A., Avaliaçã
   e a [política de privacidade](privacidade.html).
 - Os dados ficam no `localStorage` do navegador. CSP restritiva e escape de todo texto digitado.
 
+### Telas
+| Boas-vindas | Sumário Executivo | Plano Financeiro |
+|---|---|---|
+| ![Boas-vindas](docs/img/01-boas-vindas.png) | ![Sumário Executivo](docs/img/02-sumario-executivo.png) | ![Plano Financeiro](docs/img/03-plano-financeiro.png) |
+
+| Revisão | Relatório final | Contato no rodapé |
+|---|---|---|
+| ![Revisão](docs/img/04-revisao.png) | ![Relatório final](docs/img/05-relatorio.png) | ![Contato](docs/img/06-rodape-contato.png) |
+
+| Modo escuro | Celular | Tablet |
+|---|---|---|
+| ![Modo escuro](docs/img/07-modo-escuro.png) | <img src="docs/img/08-celular.png" width="220" alt="Celular"> | <img src="docs/img/09-tablet.png" width="260" alt="Tablet"> |
+
+### Manual de uso
+1. **Abra o site** e leia as boas-vindas. Clique em **Começar meu plano** ou em **Ver um plano de exemplo** para conhecer a ferramenta já preenchida.
+2. **Preencha as seções** pelo menu lateral (no celular, pelo botão ☰), na ordem de 1 a 9. O número ao lado de cada seção mostra o quanto já foi preenchido. Cada quadro tem uma explicação do que escrever.
+3. **Acompanhe os números**: na seção 5 (Plano Financeiro) os totais, o ponto de equilíbrio, a lucratividade e o retorno são calculados sozinhos. Avisos em amarelo, azul ou vermelho indicam inconsistências (por exemplo, limite do MEI ou recursos menores que o investimento).
+4. **Seus dados ficam salvos** automaticamente neste navegador. Use **Planos ▾ → Exportar arquivo (backup)** de vez em quando; para continuar em outro aparelho, use **Importar arquivo**. Dá para ter vários planos e duplicá-los.
+5. **Revise**: a tela *Revisão* lista o que falta ou está inconsistente, com atalho para cada ponto.
+6. **Relatório final**: informe nome, telefone e e-mail, marque a concordância e clique em **Liberar meu relatório**. Depois você pode **Imprimir / Salvar como PDF**, **Baixar relatório (HTML)** ou, se o envio estiver ativado, **Enviar para o meu e-mail**.
+7. **Extras**: 🌙 alterna o modo escuro; o botão ↑ volta ao início da página; **Contato** (rodapé) abre os contatos do desenvolvedor.
+
+> Dica: o plano de exemplo (Cafeteria Grão & Prosa) mostra como cada quadro pode ser preenchido. Duplique-o e altere para o seu negócio.
+
 ### Rodar localmente
 ```
 node tools/servir.mjs                  # http://localhost:8080  (e-mails de teste em /caixa)
@@ -91,6 +115,30 @@ legal parameters (MEI, Simples Nacional, company types) are specific to **Brazil
   services (Brevo + Cloudflare Worker). See [`CONFIGURAR-EMAIL.md`](CONFIGURAR-EMAIL.md) (in Portuguese) and the
   [privacy policy](privacidade.html).
 - Data is kept in the browser's `localStorage`. Strict CSP and escaping of all typed text.
+
+### Screenshots
+| Welcome | Executive Summary | Financial Plan |
+|---|---|---|
+| ![Welcome](docs/img/01-boas-vindas.png) | ![Executive Summary](docs/img/02-sumario-executivo.png) | ![Financial Plan](docs/img/03-plano-financeiro.png) |
+
+| Review | Final report | Footer contact card |
+|---|---|---|
+| ![Review](docs/img/04-revisao.png) | ![Final report](docs/img/05-relatorio.png) | ![Contact](docs/img/06-rodape-contato.png) |
+
+| Dark mode | Phone | Tablet |
+|---|---|---|
+| ![Dark mode](docs/img/07-modo-escuro.png) | <img src="docs/img/08-celular.png" width="220" alt="Phone"> | <img src="docs/img/09-tablet.png" width="260" alt="Tablet"> |
+
+### User manual
+1. **Open the site** and read the welcome box. Click **Começar meu plano** (start my plan) or **Ver um plano de exemplo** (see a sample plan) to explore the tool already filled in.
+2. **Fill in the sections** from the side menu (on a phone, use the ☰ button), from 1 to 9. The badge next to each section shows how much is complete. Every table explains what to write.
+3. **Watch the numbers**: in section 5 (Financial Plan) totals, break-even point, profit margin and return are calculated automatically. Yellow, blue or red notices flag inconsistencies (e.g. MEI limit, or funding lower than the investment).
+4. **Your data is saved** automatically in this browser. Use **Planos ▾ → Exportar arquivo (backup)** now and then; to continue on another device, use **Importar arquivo**. You can keep several plans and duplicate them.
+5. **Review**: the *Revisão* screen lists what is missing or inconsistent, with a shortcut to each item.
+6. **Final report**: enter name, phone and e-mail, tick the consent box and click **Liberar meu relatório**. You can then **Print / Save as PDF**, **Download report (HTML)** or, if delivery is enabled, **Send to my e-mail**.
+7. **Extras**: 🌙 toggles dark mode; the ↑ button returns to the top of the page; **Contato** (footer) opens the developer's contact card.
+
+> Tip: the sample plan (Grão & Prosa coffee shop) shows how each table can be filled in. Duplicate it and adapt it to your business.
 
 ### Run locally
 ```

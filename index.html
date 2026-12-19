@@ -60,15 +60,19 @@
 </div>
 
 <footer class="rodape no-print">
-  <p class="legal">Ferramenta educativa. Os resultados dependem das estimativas informadas e não substituem a orientação de um contador ou consultor.</p>
-  <p class="autor">© 2026 Fernando Cruz<span class="dir"> · Todos os direitos reservados</span></p>
-  <p class="contatos-linha" aria-label="Contato do desenvolvedor">
-    <a href="https://wa.me/5531999791000" target="_blank" rel="noopener noreferrer"><span>WhatsApp</span>(31) 9 9979-1000</a>
-    <a href="mailto:fernandocruzreis@gmail.com"><span>E-mail</span>fernandocruzreis@gmail.com</a>
-    <a href="https://github.com/Dimueno" target="_blank" rel="noopener noreferrer"><span>GitHub</span>github.com/Dimueno</a>
-    <a href="https://www.instagram.com/nanndocruz" target="_blank" rel="noopener noreferrer"><span>Instagram</span>@nanndocruz</a>
-  </p>
+  <span>© 2026 Fernando Cruz<span class="rodape-direitos"> · Todos os direitos reservados</span></span>
+  <button type="button" popovertarget="contatos">Contato</button>
 </footer>
+<div id="contatos" class="contatos no-print" popover aria-labelledby="contatos-titulo">
+  <div class="contatos-cab"><div><b id="contatos-titulo">Fernando Cruz</b><small>Desenvolvedor do sistema</small></div>
+    <button type="button" popovertarget="contatos" popovertargetaction="hide" aria-label="Fechar">✕</button></div>
+  <ul>
+    <li><span>WhatsApp</span><a href="https://wa.me/5531999791000" target="_blank" rel="noopener noreferrer">(31) 9 9979-1000</a></li>
+    <li><span>E-mail</span><a href="mailto:fernandocruzreis@gmail.com">fernandocruzreis@gmail.com</a></li>
+    <li><span>GitHub</span><a href="https://github.com/Dimueno" target="_blank" rel="noopener noreferrer">github.com/Dimueno</a></li>
+    <li><span>Instagram</span><a href="https://www.instagram.com/nanndocruz" target="_blank" rel="noopener noreferrer">@nanndocruz</a></li>
+  </ul>
+</div>
 <button type="button" id="bt-topo" class="bt-topo no-print" hidden aria-label="Voltar ao início da página" title="Voltar ao início">↑</button>
 
 <script src="js/config.js"></script>

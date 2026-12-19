@@ -189,12 +189,12 @@
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   }
-  (function medirRodape() {
-    const r = document.querySelector('.rodape'), t = document.querySelector('.topo');
-    if (!r) return;
-    const medir = () => { document.documentElement.style.setProperty('--h-rodape', r.offsetHeight + 'px'); if (t) document.documentElement.style.setProperty('--h-topo', t.offsetHeight + 'px'); };
+  (function medirTopo() {
+    const t = document.querySelector('.topo');
+    if (!t) return;
+    const medir = () => document.documentElement.style.setProperty('--h-topo', t.offsetHeight + 'px');
     medir();
-    if (window.ResizeObserver) new ResizeObserver(medir).observe(r); else window.addEventListener('resize', medir);
+    if (window.ResizeObserver) new ResizeObserver(medir).observe(t); else window.addEventListener('resize', medir);
   })();
   // endereço do envio: no computador local usa o simulador; online usa o Worker configurado
   function urlEnvio() {
